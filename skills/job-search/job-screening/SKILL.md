@@ -7,6 +7,15 @@ description: "Screen job roles against Tushar's target profile, build a tickable
 
 Takes roles in, applies the rules in Linear, and ends with Linear issues. All rules live in Linear documents, never in this file, so changing a rule never means changing the skill.
 
+## Variables
+
+Change a value here and nowhere else.
+
+- `SHOWN_ROLES_FILE` = `job-search/Shown Roles.xlsx` in the reference folder `tg-knowledge-base` (local: `C:\Users\tusha\My Drive\tg-knowledge-base`; Google Drive: `My Drive/tg-knowledge-base`).
+- `SHOWN_ROLES_DAYS` = 30.
+
+Use the local copy when my laptop is reachable. Otherwise use the Google Drive copy and keep it `.xlsx`.
+
 ## Rules source (read fresh every time)
 
 Linear documents on issue TG-4:
@@ -40,15 +49,16 @@ Career Brew roles are leads. Their links are redirects that cannot be verified, 
 **Stage 0: Load the pipeline once**
 - One Linear query: all issues in the Job Applications project changed in the last 30 days, with title, link, stage label, status and the date it moved to Applied.
 - Keep the result in memory. Stages 1 and 4 use it, with no further Linear searches.
-- Issues older than 30 days are not loaded. "Seen Roles" covers repeats of older roles.
+- Also read the `Shown` sheet of `SHOWN_ROLES_FILE` once. Rows older than `SHOWN_ROLES_DAYS` days move to the `Archive` sheet first (see Stage 5). If the file cannot be read, stop and say so.
+- Issues older than 30 days are not loaded. The `Shown` sheet covers repeats of roles shown in the last `SHOWN_ROLES_DAYS` days.
 
 **Stage 1: Cheap filters (no job description read)**
 - Drop if the company is blocked.
 - Drop if the title is in the profile's exclude list, or above the level ceiling.
 - Drop if the company rejected me in the last 30 days (stage label Rejected in the loaded pipeline). Linear only shows when an issue was last updated, so a later edit or comment on a rejected issue restarts its 30 days. That is acceptable.
 - Before comparing links, reduce each to a clean form: drop tracking parameters, and use the job ID where the site has one (for example LinkedIn `/jobs/view/<id>`, Indeed `jk=<id>`). Roles with the same clean link are the same role.
-- Drop if the same company and title, or the same clean link, is already in the loaded pipeline or in "Seen Roles".
-- "Seen Roles" is a Linear document in the Job Applications project. If it does not exist, create it. It keeps entries from the last 90 days; remove older ones when updating. If it grows past about 300 entries, keep one document per month ("Seen Roles YYYY-MM") and read the last three.
+- Drop if the same company and title, or the same clean link, is already in the loaded pipeline or in the `Shown` sheet. Roles in the `Archive` sheet are not checked, so they can be shown again.
+- Roles dropped here or at Stage 3 are never written to the file. Title, level and hard filters drop them again for free.
 
 **Stage 2: Read the job description (survivors only, not Career Brew leads)**
 - Try opening the link directly. If that fails, try the browser on my computer (Claude in Chrome or the built-in browser) if it is connected.
@@ -76,7 +86,11 @@ Career Brew roles are leads. Their links are redirects that cannot be verified, 
 - Build three sections as the profile says: product roles, backend engineering roles, other roles. Career Brew leads are not part of these.
 - Balance tiers as the profile says. Never pad with weak roles. If a section is short, say why.
 - Career Brew leads: after the cheap filters, keep at most 25. Dream companies first, then product titles, then the rest.
-- Add to "Seen Roles" every role shown in the checklist, and every role dropped for a reason that will not change (excluded title, level, hard filter). Do not add roles dropped for a reason that can change (blocked company, recently rejected), so they are re-checked next time. Leads that were not shown are not added.
+- Update `SHOWN_ROLES_FILE` after the checklist is created:
+  - Move rows in `Shown` older than `SHOWN_ROLES_DAYS` days to `Archive`. Never delete rows.
+  - Add one row to `Shown` for every role in the checklist, Career Brew leads included, and nothing else. Columns: date shown, company, title, clean link, location, salary, tier, score, one-line fit summary, short JD summary, status `Shown`, source. Leave score, salary and JD summary empty for leads.
+  - When a row is ticked and becomes an issue, set its status to `Ticked`, and to `Applied` once the issue moves to Applied.
+  - Keep the file `.xlsx` and edit it with a spreadsheet tool, not as text.
 
 **Stage 6: Checklist document**
 - Create the Linear document "Job Shortlist YYYY-MM-DD" in the Job Applications project.
@@ -119,7 +133,7 @@ Career Brew roles are leads. Their links are redirects that cannot be verified, 
 **Step 2: Create on my go-ahead**
 - Create the issue only after I say yes. If I edit the draft, use my version.
 - If I say no, create nothing.
-- Add the role to "Seen Roles" once I have answered, whatever the answer.
+- If I said yes, add the role to the `Shown` sheet with status `Ticked`. If I said no, add nothing.
 - Reply with the issue link.
 
 **Notes**
