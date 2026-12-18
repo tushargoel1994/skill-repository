@@ -16,7 +16,7 @@ All rules live in Linear documents, never in this file, so changing a rule never
 
 Change a value here and nowhere else.
 
-- `SHOWN_ROLES_FILE` = `job-search/Shown Roles.xlsx` in the reference folder `tg-knowledge-base` (local: `C:\Users\tusha\My Drive\tg-knowledge-base`; Google Drive: `My Drive/tg-knowledge-base`). Use the local copy when my laptop is reachable, otherwise the Drive copy. Keep it `.xlsx` and edit it with a spreadsheet tool.
+- `SHOWN_ROLES_FILE` = the Google Sheet "Shown Roles" in `My Drive/tg-knowledge-base/job-search/` (Drive file ID `1f4pOITn24sCoZ3LSfeeHd8lydo4N-EflbccIkbobLn8`). Use the Google Drive connector only, never a local copy, so the intake task can run with my laptop off. Read and edit it with the Google Sheets or Drive tools. It must stay a Google Sheet created through the connector, because the connector cannot edit files it did not create. Statuses: `Shown`, `Ticked`, `Failed filter`, `Canceled`.
 - `SHOWN_ROLES_DAYS` = 30.
 
 ## Rules source (read fresh every time)
@@ -57,13 +57,13 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Drop if the title is in the profile's exclude list, or above the level ceiling.
 - Drop if the company rejected me in the last 30 days (stage label Rejected in the loaded pipeline).
 - Reduce each link to a clean form: drop tracking parameters, and use the job ID where the site has one (LinkedIn `/jobs/view/<id>`, Indeed `jk=<id>`).
-- Drop if the same clean link, or the same company and title, is already in the `Shown` sheet or the loaded pipeline.
+- Drop if the same clean link, or the same company and title, is already in the `Shown` sheet (any status, including `Failed filter` and `Canceled`) or the loaded pipeline.
 - What is left are roles I have not seen before.
 
 **Stage 2: Read the job description (not for leads)**
 - Best source first: the role on the company's own careers page. Otherwise open the link directly, or use web search. Only accept the exact posting (same company, same title).
 - If my laptop is connected, Claude in Chrome or the built-in browser can open pages that fail otherwise.
-- If none gives the exact posting, keep the role, tag it "JD not verified" and score it from title and company only, saying so.
+- If none gives the exact posting, keep the role, tag it "JD not verified" and "sponsorship unchecked", and score it from title and company only, saying so. The sponsorship, citizenship and clearance filters in Stage 3 could not be applied to it.
 - Take out: location, work model, salary, requirements, deadline. Never guess one that was not read.
 
 **Stage 3: Hard filters and score (not for leads)**
@@ -87,11 +87,12 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Summary at the top: roles received, roles kept, drops by reason, number of leads.
 - One unticked box per role, in sections, dream companies first:
   `- [ ] Company, Role, City (or Remote), Tier N, score X/10, salary or "salary not listed", source, [link]`
-- Under each row, one line on why it fits, plus tags where they apply: "Applied N days ago", "via agency", "JD not verified", "recruiter message".
+- Under each row, one line on why it fits, plus tags where they apply: "Applied N days ago", "via agency", "JD not verified", "sponsorship unchecked", "recruiter message".
 - Last section, "Career Brew leads (unverified)": one unticked box per lead, no score, no job description read:
   `- [ ] Company, Role, Career Brew lead, [link]`
   Say at the top that I should tick the ones I want checked.
-- Add one row to the `Shown` sheet for every role in the checklist, leads included, and nothing else (never dropped roles). Columns: date shown, company, title, clean link, location, salary, tier, score, one-line fit summary, short JD summary, status `Shown`, source. Leave score, salary and JD summary empty for leads.
+- Add one row to the `Shown` sheet for every role in the checklist, leads included, with status `Shown`. Also add one row, status `Failed filter`, for every role dropped for a reason that will not change (excluded title, level, or a Stage 3 hard filter), with the reason in the fit summary. Never add roles dropped for a reason that can change (blocked company, recently rejected). Columns: date shown, company, title, clean link, location, salary, tier, score, one-line fit summary, short JD summary, status, source. Leave score, salary and JD summary empty for leads.
+- If the sheet cannot be written, say so in the reply and give the rows to add. Do not claim they were saved.
 - Reply in the thread with the document link and a short summary. Ask me to tick roles and reply "done".
 
 ## Mode 2: Create issues
@@ -99,9 +100,9 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Read the "Job Shortlist" document. Take only ticked rows without an issue link.
 - Check the pipeline (load it as in Stage 0 if needed) for the same company and title or link. If found, link the existing issue and create nothing.
 - Ticked Career Brew leads are verified first: find the exact role (same company and title) on the company's careers site or job board page. If found, read the description (Stage 2), apply Stage 3, and use the careers-site link and the tag "from Career Brew". If it fails a hard filter, create no issue and say why. If not found, create no issue and tell me.
-- For a role tagged "JD not verified", try to read the description again. If there is still none, create no issue and tell me.
+- For a role tagged "JD not verified" or "sponsorship unchecked", try to read the description again and apply Stage 3. If there is still none, create no issue and tell me.
 - Create one issue per row (template below) and write its link next to the row.
-- Set the role's `Shown` row status to `Ticked`. I set `Applied` myself when I apply.
+- Set the role's `Shown` row status to `Ticked`. I set `Applied` myself when I apply. If I cancel an issue, set the row to `Canceled`.
 - Reply with the created issues and anything dropped or unverified. "none" or no reply: create nothing.
 
 ## Mode 3: Pasted link
@@ -134,7 +135,7 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
   - 5-bullet job description summary and the 3 to 4 key requirements.
   - Fit notes: where my background matches and where not.
   - Work authorization: "no work authorization information provided" if the posting says nothing; otherwise a brief note such as "open to sponsorship" or "OPT / STEM OPT allowed".
-  - Tags: "via agency", "JD not verified", "recruiter message", "from Career Brew".
+  - Tags: "via agency", "JD not verified", "sponsorship unchecked", "recruiter message", "from Career Brew".
 
 ## Rules
 
