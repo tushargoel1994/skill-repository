@@ -13,4 +13,4 @@ This is my personal skill repository where I intent to place my AI agent skill f
 | | write-development-plan-md | Turns spec.md into a detailed, developer-ready implementation plan.md, splitting it into sub-tasks when needed (Anthropic AI Native SDLC) |
 | | execute-plan | Implements an approved plan.md test-first, documenting as it goes and logging progress/divergence in implementation-notes.md (Anthropic AI Native SDLC) |
 | | audit-project-documentation | Sweeps the whole codebase to find and fix stale or missing documentation against the project's doc guidelines |
-
+| Job Search | job-screening | Screens job roles against my target profile, builds a tickable shortlist in Linear and creates application issues |
