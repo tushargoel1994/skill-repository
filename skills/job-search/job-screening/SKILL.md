@@ -67,7 +67,7 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
   3. The posting link itself, if it opens (LinkedIn often does not from the cloud).
   4. If my laptop is connected, Claude in Chrome or the built-in browser, which can open pages that fail otherwise.
 - LinkedIn being blocked is not a reason to skip this. I have the company and the title, so the careers site is the first place to look.
-- If none gives the exact posting, keep the role, (every source above failed) tag it "JD not verified" and "sponsorship unchecked", and score it from title and company only, saying so. The sponsorship, citizenship and clearance filters in Stage 3 could not be applied to it.
+- If every source above fails, keep the role, tag it "JD not verified" and "sponsorship unchecked", and score it from title and company only, saying so. The sponsorship, citizenship and clearance filters in Stage 3 could not be applied to it.
 - Take out: location, work model, salary, requirements, deadline. Never guess one that was not read.
 
 **Stage 3: Hard filters and score (not for leads)**
