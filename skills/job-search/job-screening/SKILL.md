@@ -17,7 +17,7 @@ All rules live in Linear documents, never in this file, so changing a rule never
 Change a value here and nowhere else.
 
 - `SHOWN_ROLES_FILE` = the Google Sheet "Shown Roles" in `My Drive/tg-knowledge-base/job-search/` (Drive file ID `1f4pOITn24sCoZ3LSfeeHd8lydo4N-EflbccIkbobLn8`).
-  - Use the Google Drive connector only, never a local copy, so the intake task can run with my laptop off.
+  - Use Google Drive only, never a local copy, so the intake task can run with my laptop off.
   - Read and write it with the Google Sheets connector (`get_values`, `append_values`, `update_values`). The Drive connector only finds the file.
   - It must stay a Google Sheet created through the connector, because the connector cannot edit files it did not create.
   - Sheets: `Shown` and `Archive`, both with columns A to M: date shown, company, title, clean link, location, salary, tier, score, fit summary, JD summary, status, source, career page link.
