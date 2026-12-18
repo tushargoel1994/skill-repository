@@ -61,9 +61,13 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - What is left are roles I have not seen before.
 
 **Stage 2: Read the job description (not for leads)**
-- Best source first: the role on the company's own careers page. Otherwise open the link directly, or use web search. Only accept the exact posting (same company, same title).
-- If my laptop is connected, Claude in Chrome or the built-in browser can open pages that fail otherwise.
-- If none gives the exact posting, keep the role, tag it "JD not verified" and "sponsorship unchecked", and score it from title and company only, saying so. The sponsorship, citizenship and clearance filters in Stage 3 could not be applied to it.
+- Find the exact posting (same company, same title) by searching for it by company and title. Try these in order and stop at the first exact match:
+  1. The company's own careers site. Search by company and title. Check the company's job board at Workday, Greenhouse (`boards.greenhouse.io`, `job-boards.greenhouse.io`), Lever (`jobs.lever.co`), Ashby (`jobs.ashbyhq.com`) or SmartRecruiters, including their public job-board pages or APIs.
+  2. A web search for the exact title and company, accepting only a result for the same company and title.
+  3. The posting link itself, if it opens (LinkedIn often does not from the cloud).
+  4. If my laptop is connected, Claude in Chrome or the built-in browser, which can open pages that fail otherwise.
+- LinkedIn being blocked is not a reason to skip this. I have the company and the title, so the careers site is the first place to look.
+- If none gives the exact posting, keep the role, (every source above failed) tag it "JD not verified" and "sponsorship unchecked", and score it from title and company only, saying so. The sponsorship, citizenship and clearance filters in Stage 3 could not be applied to it.
 - Take out: location, work model, salary, requirements, deadline. Never guess one that was not read.
 
 **Stage 3: Hard filters and score (not for leads)**
