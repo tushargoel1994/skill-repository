@@ -16,7 +16,12 @@ All rules live in Linear documents, never in this file, so changing a rule never
 
 Change a value here and nowhere else.
 
-- `SHOWN_ROLES_FILE` = the Google Sheet "Shown Roles" in `My Drive/tg-knowledge-base/job-search/` (Drive file ID `1f4pOITn24sCoZ3LSfeeHd8lydo4N-EflbccIkbobLn8`). Use the Google Drive connector only, never a local copy, so the intake task can run with my laptop off. Read and edit it with the Google Sheets or Drive tools. It must stay a Google Sheet created through the connector, because the connector cannot edit files it did not create. Statuses: `Shown`, `Ticked`, `Failed filter`, `Canceled`.
+- `SHOWN_ROLES_FILE` = the Google Sheet "Shown Roles" in `My Drive/tg-knowledge-base/job-search/` (Drive file ID `1f4pOITn24sCoZ3LSfeeHd8lydo4N-EflbccIkbobLn8`).
+  - Use the Google Drive connector only, never a local copy, so the intake task can run with my laptop off.
+  - Read and edit it with the Google Sheets or Drive tools.
+  - It must stay a Google Sheet created through the connector, because the connector cannot edit files it did not create.
+  - Sheets: `Shown` and `Archive`, both with columns A to M: date shown, company, title, clean link, location, salary, tier, score, fit summary, JD summary, status, source, career page link.
+  - Statuses: `Shown`, `Ticked`, `Failed filter`, `Canceled`.
 - `SHOWN_ROLES_DAYS` = 30.
 
 ## Rules source (read fresh every time)
@@ -67,8 +72,8 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
   3. The posting link itself, if it opens (LinkedIn often does not from the cloud).
   4. If my laptop is connected, Claude in Chrome or the built-in browser, which can open pages that fail otherwise.
 - LinkedIn being blocked is not a reason to skip this. I have the company and the title, so the careers site is the first place to look.
-- If every source above fails, keep the role, tag it "JD not verified" and "sponsorship unchecked", and score it from title and company only, saying so. The sponsorship, citizenship and clearance filters in Stage 3 could not be applied to it.
 - If the exact posting is on the company's own careers site or job board, keep its official URL as the career page link. Leave it blank if the role is only on a portal such as LinkedIn or Indeed. Never guess a link.
+- If every source above fails, keep the role, tag it "JD not verified" and "sponsorship unchecked", and score it from title and company only, saying so. The sponsorship, citizenship and clearance filters in Stage 3 could not be applied to it.
 - Take out: location, work model, salary, requirements, deadline. Never guess one that was not read.
 
 **Stage 3: Hard filters and score (not for leads)**
@@ -96,7 +101,12 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Last section, "Career Brew leads (unverified)": one unticked box per lead, no score, no job description read:
   `- [ ] Company, Role, Career Brew lead, [link]`
   Say at the top that I should tick the ones I want checked.
-- Add one row to the `Shown` sheet for every role in the checklist, leads included, with status `Shown`. Also add one row, status `Failed filter`, for every role dropped for a reason that will not change (excluded title, level, or a Stage 3 hard filter), with the reason in the fit summary. Never add roles dropped for a reason that can change (blocked company, recently rejected). Columns: date shown, company, title, clean link, location, salary, tier, score, one-line fit summary, short JD summary, status, source, career page link (blank if the role is only on a portal). Leave score, salary and JD summary empty for leads.
+- Add rows to the `Shown` sheet:
+  - One row, status `Shown`, for every role in the checklist, leads included.
+  - One row, status `Failed filter`, for every role dropped for a reason that will not change (excluded title, level, or a Stage 3 hard filter), with the reason in the fit summary.
+  - Never add roles dropped for a reason that can change (blocked company, recently rejected).
+  - Fill columns A to M as listed under `SHOWN_ROLES_FILE`. The career page link stays blank if the role is only on a portal.
+  - Leave score, salary and JD summary empty for leads.
 - If the sheet cannot be written, say so in the reply and give the rows to add. Do not claim they were saved.
 - Reply in the thread with the document link and a short summary. Ask me to tick roles and reply "done".
 
