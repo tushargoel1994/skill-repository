@@ -68,13 +68,14 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
   4. If my laptop is connected, Claude in Chrome or the built-in browser, which can open pages that fail otherwise.
 - LinkedIn being blocked is not a reason to skip this. I have the company and the title, so the careers site is the first place to look.
 - If every source above fails, keep the role, tag it "JD not verified" and "sponsorship unchecked", and score it from title and company only, saying so. The sponsorship, citizenship and clearance filters in Stage 3 could not be applied to it.
+- If the exact posting is on the company's own careers site or job board, keep its official URL as the career page link. Leave it blank if the role is only on a portal such as LinkedIn or Indeed. Never guess a link.
 - Take out: location, work model, salary, requirements, deadline. Never guess one that was not read.
 
 **Stage 3: Hard filters and score (not for leads)**
 - Apply the profile's hard filters. Drop and count each reason.
 - Drop if the posting says no sponsorship, or requires citizenship, a security clearance, or defense/nuclear/space work.
 - Keep, and note for the issue, if it says open to sponsorship, OPT or STEM OPT allowed, or visa transfer available.
-- Score 1 to 10 with a one-line reason, using the profile's guide and adjustments. Assign the tier.
+- Score 1 to 10 with a one-line reason, using the profile's guide and adjustments. Assign the tier. When a career page link was found, score from the careers-page description, which is the official one, and say so in the reason.
 
 **Stage 4: Recently applied check (leads too)**
 - Match each kept role's company against the loaded pipeline.
@@ -95,7 +96,7 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Last section, "Career Brew leads (unverified)": one unticked box per lead, no score, no job description read:
   `- [ ] Company, Role, Career Brew lead, [link]`
   Say at the top that I should tick the ones I want checked.
-- Add one row to the `Shown` sheet for every role in the checklist, leads included, with status `Shown`. Also add one row, status `Failed filter`, for every role dropped for a reason that will not change (excluded title, level, or a Stage 3 hard filter), with the reason in the fit summary. Never add roles dropped for a reason that can change (blocked company, recently rejected). Columns: date shown, company, title, clean link, location, salary, tier, score, one-line fit summary, short JD summary, status, source. Leave score, salary and JD summary empty for leads.
+- Add one row to the `Shown` sheet for every role in the checklist, leads included, with status `Shown`. Also add one row, status `Failed filter`, for every role dropped for a reason that will not change (excluded title, level, or a Stage 3 hard filter), with the reason in the fit summary. Never add roles dropped for a reason that can change (blocked company, recently rejected). Columns: date shown, company, title, clean link, location, salary, tier, score, one-line fit summary, short JD summary, status, source, career page link (blank if the role is only on a portal). Leave score, salary and JD summary empty for leads.
 - If the sheet cannot be written, say so in the reply and give the rows to add. Do not claim they were saved.
 - Reply in the thread with the document link and a short summary. Ask me to tick roles and reply "done".
 
@@ -132,7 +133,7 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - **Labels:** `Application`, stage label `Shortlisted`.
 - **Status:** Todo.
 - **Description:**
-  - Link to the posting and the source.
+  - Link to the posting and the source, plus the career page link when one was found.
   - Applied date: blank; I fill it in when I apply.
   - Tier, score and the one-line reason.
   - Salary (or "salary not listed"), work model, deadline if shown.
