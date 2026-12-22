@@ -85,7 +85,7 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Overwrite the single Linear document "Job Shortlist" in the Job Applications project with this run's roles. If it still has ticked rows without an issue link, do not overwrite: run Mode 2 on it first, or ask me.
 - Summary at the top: roles received, roles kept, drops by reason, number of leads.
 - One unticked box per role, in sections, dream companies first:
-  `- [ ] Company, Role, City (or Remote), Tier N, score X/10, salary or "salary not listed", source, [link]`
+  `- [ ] Company, Role, City (or Remote), Tier N, verdict, score X/100, salary or "salary not listed", source, [link]`
 - Under each row, one line on why it fits, plus tags where they apply: "Applied N days ago", "via agency", "recruiter message".
 - Section "Needs paste": roles `job-scoring` could not read. One unticked box each, no score. Say I can paste the job text and you will score it.
 - Last section, "Career Brew leads (unverified)": one unticked box per lead, no score, no job description read:
@@ -147,7 +147,7 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Never apply to a job or contact a company or person.
 - Never create an issue for an unticked role, or for a pasted link before I say go ahead.
 - Never create an issue without both the job description and the posting link.
-- Never change the three rule documents unless I ask.
+- Never change the Job Filter Profile, the Job Scoring Rubric or the `companies` tab unless I ask.
 - Do not touch Gmail. Labeling emails is the intake task's job.
 - Work authorization belongs on the issue and in outreach emails, never in a resume.
 - If an input is missing or unreadable, stop and say what failed.
