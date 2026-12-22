@@ -97,7 +97,7 @@ description: Write or rewrite the prompt of a scheduled task in a short, structu
 
 - Can it be understood in a 30-second skim?
 - Is each fact stated only once?
-- Are all exceptions under Special cases?
+- Are all exceptions under Special cases, except core rules kept in their step?
 - Is every variable both defined and used?
 - Can a fresh session run it without this conversation?
 
