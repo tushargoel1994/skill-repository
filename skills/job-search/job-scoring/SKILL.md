@@ -30,7 +30,10 @@ description: "Score one job against Tushar's filters and rubric and return Apply
      1. The company careers site or its job board (Workday, Greenhouse, Lever, Ashby, SmartRecruiters)
      2. A web search for the exact title and company
      3. The link itself
-     4. Claude in Chrome or the built-in browser, if the laptop is connected
+     4. Playwright, if steps 1 to 3 fail or return only a summary, a login page or no description (typical for JavaScript-loaded career sites). Open the careers-site posting or the link and read the page text.
+        - Run a short Node script: `require('playwright')`, `chromium.launch()`, `page.goto(url, {waitUntil: 'networkidle'})`, then `page.innerText('body')`. Playwright and Chromium are pre-installed; do not run `playwright install`.
+        - It starts signed out and cannot solve CAPTCHAs. A removed posting, login wall or block still counts as a failure.
+     5. Claude in Chrome or the built-in browser, if the laptop is connected
    - Extract: location, work model, salary, years required, must-haves, sponsorship, citizenship, clearance, sector.
    - If every source fails, stop and ask for the pasted text. Never score from the title or company.
 5. **Apply the hard filters**
@@ -47,7 +50,7 @@ description: "Score one job against Tushar's filters and rubric and return Apply
 ```
 **Verdict:** Apply | Maybe | Skip  (score N/100)
 **Role:** Company, Title, City or Remote, Tier N, salary or "salary not listed"
-**Description source:** careers site | web search | link | pasted text | browser
+**Description source:** careers site | web search | link | playwright | pasted text | browser
 **Filters:** passed | failed: <rule> ("<posting line>")
 **Score:** Experience N/30, Role N/25, AI/data/platform N/20, Edge N/15, Sector N/10
 **Evidence:** one quoted line per row
