@@ -15,4 +15,5 @@ This is my personal skill repository where I intent to place my AI agent skill f
 | | audit-project-documentation | Sweeps the whole codebase to find and fix stale or missing documentation against the project's doc guidelines |
 | Job Search | job-screening | Screens job roles against my target profile, builds a tickable shortlist in Linear and creates application issues |
 | Job Search | job-scoring | Scores one job against my filters and rubric and returns Apply, Maybe or Skip |
+| Job Search | job-issue-writer | Creates or refills a job issue from the Job-Application Template, with readings and early-stage startups |
 | Productivity | scheduled-task-writer | Writes or rewrites scheduled task prompts in a short, structured, skimmable format, then waits for approval before changing the live task |

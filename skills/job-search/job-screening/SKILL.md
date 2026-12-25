@@ -106,7 +106,7 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Check the pipeline (load it as in Stage 0 if needed) for the same company and title or link. If found, link the existing issue and create nothing.
 - Ticked Career Brew leads are verified first: find the exact role (same company and title) on the company's careers site or job board page. If found, call `job-scoring` on it, and use the careers-site link and the tag "from Career Brew". If it fails a hard filter, create no issue and say why. If not found, create no issue and tell me.
 - For a role in "Needs paste", create no issue until I paste the text; then call `job-scoring`. If it is Skip, create no issue and tell me.
-- Create one issue per row (template below) and write its link next to the row.
+- Create one issue per row with `job-issue-writer` and write its link next to the row.
 - Set the role's `Shown` row status to `Ticked`. I set `Applied` myself when I apply. If I cancel an issue, set the row to `Canceled`.
 - Reply with the created issues and anything dropped or unverified. "none" or no reply: create nothing.
 
@@ -116,7 +116,7 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Load the pipeline as in Stage 0 and call `job-scoring` on the link.
 - If the role is already in the pipeline, say so and skip it. If it is in the `Shown` sheet, screen it anyway and note the date it was shown.
 - Use the `job-scoring` verdict and add the recently applied check (Stage 4).
-- Draft the issue (template below). Do not create it yet.
+- Draft the issue content as `job-issue-writer` would write it. Do not create it yet.
 - Reply with: flags (every rule it breaks or passes narrowly), score, tier and reason, the draft, and the question "Create this issue?".
 - Applies even if the score is low or the role is outside the profile. The flags tell me, and I decide.
 - With several links, handle them one at a time, one approval each.
@@ -126,27 +126,16 @@ Each role arrives with a source (LinkedIn, Career Brew, Indeed and so on). If it
 - Yes: add the role to the `Shown` sheet with status `Ticked`. No: create nothing and add nothing.
 - Reply with the issue link.
 
-## Issue template
+## Writing issues
 
-- **Team and project:** tushar-brain, "job applications".
-- **Title:** `Company - Role (City or Remote)`.
-- **Labels:** `Application`, stage label `Shortlisted`.
-- **Status:** Todo.
-- **Description:**
-  - Link to the posting and the source, plus the career page link when one was found.
-  - Applied date: blank; I fill it in when I apply.
-  - Tier, score and the one-line reason.
-  - Salary (or "salary not listed"), work model, deadline if shown.
-  - 5-bullet job description summary and the 3 to 4 key requirements.
-  - Fit notes: where my background matches and where not.
-  - Work authorization: "no work authorization information provided" if the posting says nothing; otherwise a brief note such as "open to sponsorship" or "OPT / STEM OPT allowed".
-  - Tags: "via agency", "recruiter message", "from Career Brew".
+Never write an issue here. For every issue (Mode 2 and Mode 3), call the `job-issue-writer` skill with the posting, the `job-scoring` result, the tags ("via agency", "recruiter message", "from Career Brew") and "create". It reads the Job-Application Template fresh and owns the issue's fields, title, labels, status, readings and startups. Changing the issue format means changing the template, not this skill.
 
 ## Rules
 
 - Never apply to a job or contact a company or person.
 - Never create an issue for an unticked role, or for a pasted link before I say go ahead.
 - Never create an issue without both the job description and the posting link.
+- Never write issue fields yourself; `job-issue-writer` does it.
 - Never change the Job Filter Profile, the Job Scoring Rubric or the `companies` tab unless I ask.
 - Do not touch Gmail. Labeling emails is the intake task's job.
 - Work authorization belongs on the issue and in outreach emails, never in a resume.
